@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChoodiCraft – Handcrafted Bangles for Every Occasion</title>
+  <meta name="description" content="Discover ChoodiCraft's exquisite collection of handcrafted bangles – bridal, daily wear, party wear & kids. Shop traditional and modern bangle designs online." />
+  <meta name="keywords" content="bangles, handcrafted bangles, bridal bangles, glass bangles, kundan bangles, chudi, Indian jewelry" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand" href="#home">
+      <i class="bi bi-gem me-2"></i>ChoodiCraft
+    </a>
+
+    <!-- Hamburger -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+      aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Search + Cart -->
+      <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+        <div class="search-box d-flex align-items-center">
+          <input type="text" id="searchInput" class="form-control form-control-sm search-input" placeholder="Search bangles…" aria-label="Search" />
+          <button class="btn btn-sm search-btn ms-1" aria-label="Search"><i class="bi bi-search"></i></button>
+        </div>
+        <button class="btn cart-btn position-relative" id="cartBtn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Cart">
+          <i class="bi bi-bag-heart fs-5"></i>
+          <span class="cart-badge position-absolute" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== CART OFFCANVAS ===================== -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="bi bi-bag-heart me-2"></i>Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="cartItems">
+      <p class="text-muted text-center mt-5">Your cart is empty.<br><small>Add some beautiful bangles!</small></p>
+    </div>
+    <div id="cartFooter" class="d-none border-top pt-3 mt-3">
+      <div class="d-flex justify-content-between fw-600 mb-3">
+        <span>Total:</span>
+        <span id="cartTotal" class="text-primary-color fw-bold">₹0</span>
+      </div>
+      <button class="btn btn-primary-custom w-100">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="cartToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        <i class="bi bi-check-circle-fill me-2 text-success"></i>
+        <span id="toastMsg">Item added to cart!</span>
+      </div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HERO / HOME ===================== -->
+<section id="home">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="hero-slide hero-slide-1">
+          <div class="hero-overlay"></div>
+          <div class="hero-content container text-center text-white">
+            <p class="hero-subtitle">New Arrivals 2026</p>
+            <h1 class="hero-title">Handcrafted Bangles<br>for Every Occasion</h1>
+            <p class="hero-desc">Where tradition meets elegance — one bangle at a time.</p>
+            <a href="#shop" class="btn btn-hero">Shop Now <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="hero-slide hero-slide-2">
+          <div class="hero-overlay"></div>
+          <div class="hero-content container text-center text-white">
+            <p class="hero-subtitle">Bridal Collection</p>
+            <h1 class="hero-title">Drape Your Wrists<br>in Pure Tradition</h1>
+            <p class="hero-desc">Exquisite bridal sets crafted with love for your special day.</p>
+            <a href="#categories" class="btn btn-hero">Explore Bridal <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <div class="hero-slide hero-slide-3">
+          <div class="hero-overlay"></div>
+          <div class="hero-content container text-center text-white">
+            <p class="hero-subtitle">Festive Season Sale</p>
+            <h1 class="hero-title">Up to 40% Off<br>on Select Designs</h1>
+            <p class="hero-desc">Celebrate every festival with the perfect pair of bangles.</p>
+            <a href="#shop" class="btn btn-hero">View Offers <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE STRIP ===================== -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>✦ Free Shipping over ₹999</span>
+    <span>✦ Handcrafted with Love</span>
+    <span>✦ 500+ Designs Available</span>
+    <span>✦ Secure Payments</span>
+    <span>✦ Easy Returns within 7 Days</span>
+    <span>✦ Free Shipping over ₹999</span>
+    <span>✦ Handcrafted with Love</span>
+    <span>✦ 500+ Designs Available</span>
+    <span>✦ Secure Payments</span>
+    <span>✦ Easy Returns within 7 Days</span>
+  </div>
+</div>
+
+<!-- ===================== CATEGORIES ===================== -->
+<section id="categories" class="section-pad bg-cream">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <p class="section-tag">Browse by Style</p>
+      <h2 class="section-title">Shop by Category</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Bridal -->
+      <div class="col-6 col-md-3">
+        <div class="category-card text-center">
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=400&h=400&fit=crop" alt="Bridal bangles collection" class="cat-img" />
+            <div class="cat-overlay">
+              <a href="#shop" class="btn btn-cat-overlay">Browse</a>
+            </div>
+          </div>
+          <div class="cat-body">
+            <h5 class="cat-title">Bridal</h5>
+            <p class="cat-count">48 designs</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Wear -->
+      <div class="col-6 col-md-3">
+        <div class="category-card text-center">
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=400&h=400&fit=crop" alt="Daily wear bangles" class="cat-img" />
+            <div class="cat-overlay">
+              <a href="#shop" class="btn btn-cat-overlay">Browse</a>
+            </div>
+          </div>
+          <div class="cat-body">
+            <h5 class="cat-title">Daily Wear</h5>
+            <p class="cat-count">120 designs</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Party Wear -->
+      <div class="col-6 col-md-3">
+        <div class="category-card text-center">
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=400&h=400&fit=crop" alt="Party wear bangles" class="cat-img" />
+            <div class="cat-overlay">
+              <a href="#shop" class="btn btn-cat-overlay">Browse</a>
+            </div>
+          </div>
+          <div class="cat-body">
+            <h5 class="cat-title">Party Wear</h5>
+            <p class="cat-count">76 designs</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kids -->
+      <div class="col-6 col-md-3">
+        <div class="category-card text-center">
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop" alt="Kids bangles collection" class="cat-img" />
+            <div class="cat-overlay">
+              <a href="#shop" class="btn btn-cat-overlay">Browse</a>
+            </div>
+          </div>
+          <div class="cat-body">
+            <h5 class="cat-title">Kids</h5>
+            <p class="cat-count">35 designs</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHOP / PRODUCTS ===================== -->
+<section id="shop" class="section-pad">
+  <div class="container">
+    <div class="section-header text-center mb-4">
+      <p class="section-tag">Curated for You</p>
+      <h2 class="section-title">Our Best Designs</h2>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar d-flex flex-wrap gap-3 justify-content-center mb-5">
+      <select class="form-select form-select-sm filter-select" id="categoryFilter" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+        <option value="bridal">Bridal</option>
+        <option value="daily">Daily Wear</option>
+        <option value="party">Party Wear</option>
+        <option value="kids">Kids</option>
+      </select>
+      <select class="form-select form-select-sm filter-select" id="priceFilter" aria-label="Sort by price">
+        <option value="default">Sort by Price</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4" id="productGrid">
+
+      <!-- Product 1 -->
+      <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="bridal" data-price="4999">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=400&h=400&fit=crop" alt="Kundan Bridal Set" class="product-img" />
+            <span class="product-badge">Bestseller</span>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Bridal</p>
+            <h6 class="product-name">Kundan Bridal Set</h6>
+            <p class="product-price">₹4,999</p>
+            <div class="product-stars">★★★★★ <small>(42)</small></div>
+            <div class="product-actions d-flex gap-2 mt-3">
+              <button class="btn btn-add-cart flex-fill" onclick="addToCart('Kundan Bridal Set', 4999, this)">
+                <i class="bi bi-bag-plus me-1"></i>Add
+              </button>
+              <button class="btn btn-view-details" onclick="openModal(0)" aria-label="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="daily" data-price="299">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=400&h=400&fit=crop" alt="Glass Bangles Red" class="product-img" />
+            <span class="product-badge new-badge">New</span>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Daily Wear</p>
+            <h6 class="product-name">Glass Bangles Red</h6>
+            <p class="product-price">₹299</p>
+            <div class="product-stars">★★★★☆ <small>(87)</small></div>
+            <div class="product-actions d-flex gap-2 mt-3">
+              <button class="btn btn-add-cart flex-fill" onclick="addToCart('Glass Bangles Red', 299, this)">
+                <i class="bi bi-bag-plus me-1"></i>Add
+              </button>
+              <button class="btn btn-view-details" onclick="openModal(1)" aria-label="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="party" data-price="1499">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=400&h=400&fit=crop" alt="Gold Plated Party Bangles" class="product-img" />
+          </div>
+          <div class="product-body">
+            <p class="product-category">Party Wear</p>
+            <h6 class="product-name">Gold Plated Party Set</h6>
+            <p class="product-price">₹1,499</p>
+            <div class="product-stars">★★★★★ <small>(31)</small></div>
+            <div class="product-actions d-flex gap-2 mt-3">
+              <button class="btn btn-add-cart flex-fill" onclick="addToCart('Gold Plated Party Set', 1499, this)">
+                <i class="bi bi-bag-plus me-1"></i>Add
+              </button>
+              <button class="btn btn-view-details" onclick="openModal(2)" aria-label="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="kids" data-price="199">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop" alt="Kids Colorful Bangles" class="product-img" />
+            <span class="product-badge sale-badge">Sale</span>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Kids</p>
+            <h6 class="product-name">Rainbow Kids Bangles</h6>
+            <p class="product-price">₹199 <span class="original-price">₹349</span></p>
+            <div class="product-stars">★★★★★ <small>(56)</small></div>
+            <div class="product-actions d-flex gap-2 mt-3">
+              <button class="btn btn-add-cart flex-fill" onclick="addToCart('Rainbow Kids Bangles', 199, this)">
+                <i class="bi bi-bag-plus me-1"></i>Add
+              </button>
+              <button class="btn btn-view-details" onclick="openModal(3)" aria-label="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="bridal" data-price="3499">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?w=400&h=400&fit=crop" alt="Meenakari Bridal Bangles" class="product-img" />
+          </div>
+          <div class="product-body">
+            <p class="product-category">Bridal</p>
+            <h6 class="product-name">Meenakari Bridal Bangles</h6>
+            <p class="product-price">₹3,499</p>
+            <div class="product-stars">★★★★★ <small>(19)</small></div>
+            <div class="product-actions d-flex gap-2 mt-3">
+              <button class="btn btn-add-cart flex-fill" onclick="addToCart('Meenakari Bridal Bangles', 3499, this)">
+                <i class="bi bi-bag-plus me-1"></i>Add
+              </button>
+              <button class="btn btn-view-details" onclick="openModal(4)" aria-label="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="daily" data-price="599">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop" alt="Silver Filigree Bangles" class="product-img" />
+            <span class="product-badge">Popular</span>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Daily Wear</p>
+            <h6 class="product-name">Silver Filigree Bangles</h6>
+            <p class="product-price">₹599</p>
+            <div class="product-stars">★★★★☆ <small>(63)</small></div>
+            <div class="product-actions d-flex gap-2 mt-3">
+              <button class="btn btn-add-cart flex-fill" onclick="addToCart('Silver Filigree Bangles', 599, this)">
+                <i class="bi bi-bag-plus me-1"></i>Add
+              </button>
+              <button class="btn btn-view-details" onclick="openModal(5)" aria-label="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="party" data-price="2199">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=400&h=400&fit=crop" alt="Emerald Stone Bangles" class="product-img" />
+            <span class="product-badge new-badge">New</span>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Party Wear</p>
+            <h6 class="product-name">Emerald Stone Bangles</h6>
+            <p class="product-price">₹2,199</p>
+            <div class="product-stars">★★★★★ <small>(28)</small></div>
+            <div class="product-actions d-flex gap-2 mt-3">
+              <button class="btn btn-add-cart flex-fill" onclick="addToCart('Emerald Stone Bangles', 2199, this)">
+                <i class="bi bi-bag-plus me-1"></i>Add
+              </button>
+              <button class="btn btn-view-details" onclick="openModal(6)" aria-label="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="daily" data-price="449">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&h=400&fit=crop" alt="Oxidised Tribal Bangles" class="product-img" />
+          </div>
+          <div class="product-body">
+            <p class="product-category">Daily Wear</p>
+            <h6 class="product-name">Oxidised Tribal Bangles</h6>
+            <p class="product-price">₹449</p>
+            <div class="product-stars">★★★★☆ <small>(44)</small></div>
+            <div class="product-actions d-flex gap-2 mt-3">
+              <button class="btn btn-add-cart flex-fill" onclick="addToCart('Oxidised Tribal Bangles', 449, this)">
+                <i class="bi bi-bag-plus me-1"></i>Add
+              </button>
+              <button class="btn btn-view-details" onclick="openModal(7)" aria-label="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ===================== PRODUCT MODAL ===================== -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <img src="" alt="" id="modalImage" class="img-fluid rounded-3 w-100 modal-product-img" />
+          </div>
+          <div class="col-md-7">
+            <p class="modal-category" id="modalCategory"></p>
+            <h4 class="modal-product-name" id="modalName"></h4>
+            <p class="modal-product-price" id="modalPrice"></p>
+            <div class="modal-stars mb-3">★★★★★</div>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="mb-3">
+              <label class="form-label fw-500">Size</label>
+              <select class="form-select modal-select" id="modalSize">
+                <option value="S">S – Small (2.2 inch)</option>
+                <option value="M" selected>M – Medium (2.4 inch)</option>
+                <option value="L">L – Large (2.6 inch)</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-500">Quantity</label>
+              <div class="qty-control d-flex align-items-center gap-2">
+                <button class="btn qty-btn" onclick="changeQty(-1)">−</button>
+                <input type="number" id="modalQty" class="form-control qty-input" value="1" min="1" max="10" />
+                <button class="btn qty-btn" onclick="changeQty(1)">+</button>
+              </div>
+            </div>
+            <button class="btn btn-primary-custom w-100" id="modalAddBtn">
+              <i class="bi bi-bag-plus me-2"></i>Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ABOUT US ===================== -->
+<section id="about" class="section-pad bg-cream">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <!-- Image -->
+      <div class="col-lg-5">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600&h=700&fit=crop" alt="Artisans crafting bangles by hand" class="about-img img-fluid rounded-4" />
+          <div class="about-badge">
+            <span class="about-badge-num">15+</span>
+            <span class="about-badge-text">Years of Craft</span>
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="col-lg-7">
+        <p class="section-tag">Who We Are</p>
+        <h2 class="section-title">Our Story</h2>
+        <p class="about-text">
+          ChoodiCraft was born in the narrow lanes of Hyderabad's bangle market, where our founder Lakshmi Devi watched her grandmother thread glass beads into poetry. What began as a family craft has grown into a celebration of India's most cherished accessory — the bangle.
+        </p>
+        <p class="about-text">
+          Every piece in our collection is handcrafted by skilled artisans who have inherited their craft across generations. We work directly with artists from Rajasthan, Firozabad, and Hyderabad, ensuring fair wages and preserving techniques that are centuries old.
+        </p>
+        <p class="about-text">
+          From a bride's first set of red chooda to a child's first golden kada, we believe bangles are more than jewellery — they are memories, milestones, and meaning.
+        </p>
+        <div class="row g-3 mt-3">
+          <div class="col-4 text-center about-stat">
+            <h4 class="stat-num">500+</h4>
+            <p class="stat-label">Designs</p>
+          </div>
+          <div class="col-4 text-center about-stat">
+            <h4 class="stat-num">12K+</h4>
+            <p class="stat-label">Happy Customers</p>
+          </div>
+          <div class="col-4 text-center about-stat">
+            <h4 class="stat-num">50+</h4>
+            <p class="stat-label">Artisan Partners</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section-pad testimonials-section">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <p class="section-tag">What They Say</p>
+      <h2 class="section-title">Customer Love</h2>
+    </div>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- Review 1 -->
+        <div class="carousel-item active">
+          <div class="testimonial-card mx-auto">
+            <div class="testi-quote"><i class="bi bi-quote"></i></div>
+            <p class="testi-text">I ordered the Kundan Bridal Set for my wedding and every single guest complimented my bangles! The packaging was beautiful and the bangles arrived exactly as shown. Will definitely order again for my sister's wedding!</p>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-author d-flex align-items-center justify-content-center gap-3 mt-3">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&crop=face" alt="Priya Sharma" class="testi-avatar" />
+              <div>
+                <p class="testi-name">Priya Sharma</p>
+                <p class="testi-loc">Hyderabad, Telangana</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="carousel-item">
+          <div class="testimonial-card mx-auto">
+            <div class="testi-quote"><i class="bi bi-quote"></i></div>
+            <p class="testi-text">ChoodiCraft has the most stunning collection I've ever come across online. The Glass Bangles Red are so vibrant and the quality is superb for the price. Shipping was fast and the customer support was incredibly helpful.</p>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-author d-flex align-items-center justify-content-center gap-3 mt-3">
+              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=60&h=60&fit=crop&crop=face" alt="Ananya Reddy" class="testi-avatar" />
+              <div>
+                <p class="testi-name">Ananya Reddy</p>
+                <p class="testi-loc">Bengaluru, Karnataka</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="carousel-item">
+          <div class="testimonial-card mx-auto">
+            <div class="testi-quote"><i class="bi bi-quote"></i></div>
+            <p class="testi-text">My daughters love their Rainbow Kids Bangles — they wear them every single day! The colours are so cheerful and they're made safely for kids. I've already recommended ChoodiCraft to ten of my friends. Truly a gem of a store!</p>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-author d-flex align-items-center justify-content-center gap-3 mt-3">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&h=60&fit=crop&crop=face" alt="Meera Pillai" class="testi-avatar" />
+              <div>
+                <p class="testi-name">Meera Pillai</p>
+                <p class="testi-loc">Chennai, Tamil Nadu</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- Controls -->
+      <div class="testi-controls d-flex justify-content-center gap-3 mt-4">
+        <button class="btn testi-nav-btn" data-bs-target="#testimonialCarousel" data-bs-slide="prev" aria-label="Previous review">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <button class="btn testi-nav-btn" data-bs-target="#testimonialCarousel" data-bs-slide="next" aria-label="Next review">
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="section-pad bg-cream">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <p class="section-tag">Get in Touch</p>
+      <h2 class="section-title">Contact Us</h2>
+    </div>
+    <div class="row g-5">
+
+      <!-- Contact Form -->
+      <div class="col-lg-6">
+        <div class="contact-form-wrap">
+          <h5 class="mb-4 contact-form-title">Send Us a Message</h5>
+          <form id="contactForm" novalidate>
+            <div class="mb-3">
+              <label for="contactName" class="form-label">Your Name *</label>
+              <input type="text" class="form-control contact-input" id="contactName" placeholder="e.g. Priya Sharma" required />
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="contactEmail" class="form-label">Email Address *</label>
+              <input type="email" class="form-control contact-input" id="contactEmail" placeholder="you@email.com" required />
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="mb-4">
+              <label for="contactMsg" class="form-label">Message *</label>
+              <textarea class="form-control contact-input" id="contactMsg" rows="5" placeholder="Tell us about your order, custom requests, or any question…" required></textarea>
+              <div class="invalid-feedback">Please enter your message.</div>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100">
+              <i class="bi bi-send me-2"></i>Send Message
+            </button>
+            <div id="contactSuccess" class="alert alert-success mt-3 d-none" role="alert">
+              <i class="bi bi-check-circle me-2"></i>Thank you! We'll get back to you within 24 hours.
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Info + Map -->
+      <div class="col-lg-6">
+        <div class="contact-info-wrap">
+          <h5 class="mb-4 contact-form-title">Find Us</h5>
+          <div class="contact-info-items mb-4">
+            <div class="contact-info-item d-flex gap-3 mb-3">
+              <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <p class="contact-label">Address</p>
+                <p class="contact-value">45, Laad Bazaar, Charminar, Hyderabad – 500002, Telangana</p>
+              </div>
+            </div>
+            <div class="contact-info-item d-flex gap-3 mb-3">
+              <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <p class="contact-label">Phone</p>
+                <p class="contact-value">+91 98765 43210</p>
+              </div>
+            </div>
+            <div class="contact-info-item d-flex gap-3">
+              <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <p class="contact-label">Email</p>
+                <p class="contact-value">hello@choodicraft.in</p>
+              </div>
+            </div>
+          </div>
+          <!-- Google Map Embed (Charminar, Hyderabad) -->
+          <div class="map-wrap rounded-3 overflow-hidden">
+            <iframe
+              title="ChoodiCraft Location – Charminar, Hyderabad"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.427!2d78.4744!3d17.3616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb977ae372561f%3A0x4c12debb5e1dad4a!2sCharminar%2C%20Hyderabad%2C%20Telangana%20500002!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4 footer-top">
+
+      <!-- About -->
+      <div class="col-lg-4 col-md-6">
+        <a class="footer-logo" href="#home"><i class="bi bi-gem me-2"></i>ChoodiCraft</a>
+        <p class="footer-about mt-3">
+          Celebrating the artistry of Indian bangle-making since 2010. Handcrafted with love, worn with pride.
+        </p>
+        <div class="footer-badges d-flex gap-2 mt-3">
+          <span class="footer-badge"><i class="bi bi-shield-check me-1"></i>Secure Pay</span>
+          <span class="footer-badge"><i class="bi bi-truck me-1"></i>Free Shipping</span>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-heading">Quick Links</h6>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-heading">Categories</h6>
+        <ul class="footer-links">
+          <li><a href="#shop">Bridal Bangles</a></li>
+          <li><a href="#shop">Daily Wear</a></li>
+          <li><a href="#shop">Party Wear</a></li>
+          <li><a href="#shop">Kids Collection</a></li>
+          <li><a href="#shop">Gift Sets</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div class="col-lg-4 col-md-6">
+        <h6 class="footer-heading">Follow Us</h6>
+        <p class="footer-social-desc">Stay connected for new arrivals, festive offers & bangle styling tips!</p>
+        <div class="social-icons d-flex gap-2 mt-3">
+          <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="#" class="social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+        <div class="newsletter mt-4">
+          <p class="footer-sub-heading">Newsletter</p>
+          <div class="d-flex gap-2">
+            <input type="email" class="form-control newsletter-input" placeholder="Your email…" aria-label="Newsletter email" />
+            <button class="btn btn-newsletter">Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 mt-4 pt-4">
+      <p class="footer-copy mb-0">© 2026 ChoodiCraft. All rights reserved.</p>
+      <div class="footer-bottom-links d-flex gap-3">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Returns</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap 5.3 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="js/script.js"></script>
+</body>
+</html>
